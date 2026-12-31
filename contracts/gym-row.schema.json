@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SVG conversion input before tool expansion",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "svg_l1_agent",
+            "svg_l2_agent",
+            "svg_l3_agent"
+          ]
+        },
+        "type": {
+          "const": "responses_api_agents"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ]
+    },
+    "responses_create_params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "input": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "system"
+                ]
+              },
+              "content": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "role",
+              "content"
+            ]
+          }
+        }
+      },
+      "required": [
+        "input"
+      ]
+    }
+  },
+  "required": [
+    "task_id",
+    "dataset_revision",
+    "agent_ref",
+    "responses_create_params"
+  ]
+}

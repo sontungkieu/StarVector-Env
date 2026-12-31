@@ -1,0 +1,248 @@
+[
+  {
+    "type": "function",
+    "name": "create_canvas",
+    "description": "Initialize a canvas before drawing.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "write_svg",
+    "description": "Replace the full document when allowed.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "svg": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "svg"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "inspect_canvas",
+    "description": "Read visible elements. Region is x, y, width, height.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "type": "function",
+    "name": "add_element",
+    "description": "Add a circle (cx, cy, r, fill) or rectangle (x, y, width, height, fill).",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "rect"
+          ]
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "r": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [],
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "tag",
+        "attributes"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "update_element",
+    "description": "Change permitted attributes of an existing element.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cx": {
+              "type": "number"
+            },
+            "cy": {
+              "type": "number"
+            },
+            "r": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "fill": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [],
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "element_id",
+        "attributes"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "remove_element",
+    "description": "Remove a permitted element.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "element_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "element_id"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "render_svg",
+    "description": "Get current render diagnostics.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "preview-v1"
+          ]
+        }
+      },
+      "required": [
+        "preset"
+      ]
+    }
+  },
+  {
+    "type": "function",
+    "name": "submit",
+    "description": "Freeze the current document.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "type": "function",
+    "name": "ask",
+    "description": "Request missing information.",
+    "parameters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "type": "string",
+          "enum": [
+            "target_id",
+            "color",
+            "position",
+            "size"
+          ]
+        }
+      },
+      "required": [
+        "slot"
+      ]
+    }
+  }
+]

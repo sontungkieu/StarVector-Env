@@ -1,0 +1,53 @@
+{
+  "target_spec": "two-disks-v1",
+  "viewBox": [
+    0,
+    0,
+    128,
+    96
+  ],
+  "preset": "score-v1",
+  "raster": [
+    512,
+    384
+  ],
+  "background": "transparent",
+  "disks": [
+    {
+      "name": "left",
+      "cx": 32,
+      "cy": 48,
+      "r": 16,
+      "fill": "#0066FF"
+    },
+    {
+      "name": "right",
+      "cx": 96,
+      "cy": 48,
+      "r": 16,
+      "fill": "#FF8800"
+    }
+  ],
+  "thresholds": {
+    "boundary_canvas_units": 0.5,
+    "min_interior_coverage": 0.995,
+    "min_interior_alpha": 0.98,
+    "max_rgb8_error": 3,
+    "max_exterior_alpha": 0.02,
+    "max_exterior_outlier_fraction": 0.0001,
+    "mask_alpha": 0.5,
+    "component_connectivity": 8,
+    "min_component_iou": 0.98,
+    "max_preserved_rgba8_error": 1
+  },
+  "edit_region": "right",
+  "strict_conditions": [
+    "left",
+    "right",
+    "background",
+    "shape"
+  ],
+  "edit_extra_conditions": [
+    "preserved"
+  ]
+}

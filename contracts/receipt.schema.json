@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SVG terminal receipt",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rollout_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "geometry-strict-v1",
+        "edit-strict-v1",
+        "decision-v1",
+        "reconstruction-v1",
+        "semantic-v1"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scored",
+        "policy_invalid",
+        "environment_error",
+        "task_invalid"
+      ]
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reward": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "task_id",
+    "dataset_revision",
+    "rollout_id",
+    "profile",
+    "revision",
+    "status",
+    "reason",
+    "reward"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "scored"
+        },
+        "reward": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "null"
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "policy_invalid"
+        },
+        "reward": {
+          "const": 0
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "task_invalid",
+            "environment_error"
+          ]
+        },
+        "reward": {
+          "type": "null"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "geometry-strict-v1",
+              "edit-strict-v1",
+              "decision-v1"
+            ]
+          },
+          "status": {
+            "const": "scored"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reward": {
+            "enum": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

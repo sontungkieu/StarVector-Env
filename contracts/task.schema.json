@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SVG private task routing",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "train",
+        "dev",
+        "test"
+      ]
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "geometry-strict-v1",
+        "edit-strict-v1",
+        "decision-v1",
+        "reconstruction-v1",
+        "semantic-v1"
+      ]
+    },
+    "seed_asset": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "create_canvas",
+          "write_svg",
+          "inspect_canvas",
+          "add_element",
+          "update_element",
+          "remove_element",
+          "render_svg",
+          "submit",
+          "ask"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "max_turns": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_previews": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "target_spec": {
+      "type": "string",
+      "minLength": 1
+    },
+    "editable": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "element_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "attributes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "element_id",
+            "attributes"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "task_id",
+    "dataset_revision",
+    "level",
+    "family_id",
+    "split",
+    "profile",
+    "seed_asset",
+    "tools",
+    "max_turns",
+    "max_previews",
+    "target_spec",
+    "editable"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "L1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tools": {
+            "maxItems": 0
+          },
+          "max_turns": {
+            "const": 1
+          },
+          "max_previews": {
+            "const": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "L2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tools": {
+            "minItems": 1
+          },
+          "max_turns": {
+            "const": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "level": {
+            "const": "L3"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "tools": {
+            "contains": {
+              "const": "submit"
+            }
+          },
+          "max_turns": {
+            "minimum": 2
+          }
+        }
+      }
+    }
+  ]
+}

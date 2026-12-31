@@ -1,0 +1,7 @@
+{"task_id":"demo-01","dataset_revision":"fixture-v1","rollout_id":"sample-1","profile":"geometry-strict-v1","revision":0,"status":"scored","reason":null,"reward":1}
+{"task_id":"demo-02","dataset_revision":"fixture-v1","rollout_id":"sample-2","profile":"edit-strict-v1","revision":1,"status":"scored","reason":null,"reward":1}
+{"task_id":"demo-03","dataset_revision":"fixture-v1","rollout_id":"sample-3","profile":"geometry-strict-v1","revision":3,"status":"scored","reason":null,"reward":1}
+{"task_id":"demo-01","dataset_revision":"fixture-v1","rollout_id":"sample-4","profile":"geometry-strict-v1","revision":0,"status":"scored","reason":null,"reward":0}
+{"task_id":"demo-01","dataset_revision":"fixture-v1","rollout_id":"sample-5","profile":"geometry-strict-v1","revision":0,"status":"policy_invalid","reason":"malformed_svg","reward":0}
+{"task_id":"demo-02","dataset_revision":"fixture-v1","rollout_id":"sample-6","profile":"edit-strict-v1","revision":1,"status":"environment_error","reason":"worker_unavailable","reward":null}
+{"task_id":"demo-03","dataset_revision":"fixture-v1","rollout_id":"sample-7","profile":"geometry-strict-v1","revision":0,"status":"task_invalid","reason":"reference_mismatch","reward":null}
