@@ -4,7 +4,27 @@
 
 ## Phân công giữa các tiến trình
 
-![Trainer, NeMo Gym Agent, policy server và dịch vụ CPU chấm SVG](diagrams/architecture.svg)
+```mermaid
+flowchart TB
+  subgraph Train["Training instance"]
+    T["Trainer"] -->|Task and G rollouts| A["NeMo Gym<br/>SVG agent"]
+    A -->|Input and tools| P["Policy server"]
+    P -->|Text or tool call| A
+    A -->|Seed, act, verify, close| R["SVG resource<br/>adapter"]
+    R -->|Observation or receipt| A
+    A -->|Trajectory, reward, status| T
+  end
+  subgraph CPU["CPU services"]
+    C["Controller<br/>and queue"] --> S["Session and<br/>revision store"]
+    C --> W["Isolated<br/>render worker"]
+    W -->|RGBA and diagnostics| V["Verifier"]
+    O["Catalog and<br/>private oracle"] --> V
+    V -->|Receipt| C
+  end
+  R <-->|Authenticated HTTP| C
+  V -.->|Vision tasks only| J["Optional<br/>vision scorer"]
+  J -.->|Score and version| V
+```
 
 Trainer quản lý checkpoint, phân nhóm prompt và tính advantage. Agent giữ thứ tự token, logprob và lời gọi công cụ. Adapter quản lý xác thực, session và ánh xạ lỗi. Controller là nơi duy nhất có thẩm quyền commit trạng thái. Renderer chỉ nhận tài liệu cùng preset. Verifier đọc thông tin đáp án qua catalog theo task đã được cố định.
 
@@ -24,9 +44,43 @@ Không cần môi trường thực thi Python cho policy trong bản đầu. Ch�
 
 ## Chuỗi sự kiện
 
-![Chuỗi thông điệp khi khởi tạo, chạy L1, L2 hoặc L3, chấm điểm và đóng phiên](diagrams/rollout.svg)
-
-Đọc mỗi dòng theo chiều mũi tên, với nội dung thông điệp ở cột bên phải. Agent gọi `seed_session(task_id, revision, rollout_id)` rồi chọn một trong ba nhánh L1, L2 hoặc L3 theo task. Trong L3, mỗi thao tác mang `op_id` và `expected_revision`. Agent gọi `verify(frozen_revision)` sau khi vòng lặp kết thúc.
+```mermaid
+sequenceDiagram
+  participant A as Gym Agent
+  participant P as Policy
+  participant C as Controller
+  participant W as Renderer
+  participant V as Verifier
+  A->>C: seed_session(task_id, revision, rollout_id)
+  C-->>A: Session and public state
+  alt L1
+    A->>P: Instruction
+    P-->>A: Final SVG
+    A->>C: verify(final_svg)
+  else L2
+    A->>P: Instruction, state, tools
+    P-->>A: One action
+    A->>C: Execute once and verify
+  else L3
+    loop Until submission or turn limit
+      A->>P: History and observation
+      P-->>A: Tool call
+      A->>C: operation(op_id, expected_revision)
+      opt Preview requested
+        C->>W: Render current revision
+        W-->>C: Public diagnostics
+      end
+      C-->>A: Observation or submission status
+    end
+    A->>C: verify(frozen_revision)
+  end
+  C->>W: Render on cache miss
+  W-->>C: Rendered image and hash
+  C->>V: Artifact and private task
+  V-->>C: Receipt
+  C-->>A: Reward or environment error
+  A->>C: close_session in finally
+```
 
 Sơ đồ mô tả đường thành công của bài tạo hình. L2 hỏi lại, kiểm tra và dừng có verifier quyết định riêng. Các trường hợp đó không nhất thiết phải render lần nữa.
 

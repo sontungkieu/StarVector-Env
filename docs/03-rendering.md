@@ -10,7 +10,21 @@ Chọn [usvg](https://docs.rs/usvg/latest/usvg/) cho parse và [resvg](https://d
 
 ## Từ output của model tới pixel
 
-![Các bước từ output của model tới RGBA và verifier, kèm hai nhánh xử lý lỗi](diagrams/rendering.svg)
+```mermaid
+flowchart LR
+  A["Final output"] --> B["Extract<br/>one SVG"]
+  B --> C["Check XML<br/>and limits"]
+  C --> D["Check profile<br/>and resources"]
+  D --> E["Parse tree<br/>and resolve<br/>transforms"]
+  E --> F["Check cost<br/>of expanded<br/>tree"]
+  F --> G["Render RGBA"]
+  G --> H["Alpha and<br/>light / dark<br/>backgrounds"]
+  H --> I["Verifier"]
+  C -->|Rejected| J["Policy error"]
+  D -->|Rejected| J
+  F -->|Over budget| J
+  G -->|Worker failure| K["Retry or<br/>drop rollout"]
+```
 
 ### 1. Trích xuất
 
