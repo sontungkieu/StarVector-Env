@@ -10,21 +10,7 @@ Chọn [usvg](https://docs.rs/usvg/latest/usvg/) cho parse và [resvg](https://d
 
 ## Từ output của model tới pixel
 
-```mermaid
-flowchart LR
-  A[Final content] --> B[Extract một SVG]
-  B --> C[Kiểm XML và giới hạn]
-  C --> D[Kiểm profile và tài nguyên]
-  D --> E[Parse cây và giải transform]
-  E --> F[Kiểm chi phí sau mở rộng]
-  F --> G[Render RGBA]
-  G --> H[Alpha và nền sáng/tối]
-  H --> I[Verifier]
-  C -->|Từ chối| J[Mã lỗi policy]
-  D -->|Từ chối| J
-  F -->|Quá giới hạn| J
-  G -->|Worker lỗi| K[Retry hoặc loại rollout]
-```
+![Các bước từ output của model tới RGBA và verifier, kèm hai nhánh xử lý lỗi](diagrams/rendering.svg)
 
 ### 1. Trích xuất
 

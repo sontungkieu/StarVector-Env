@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="644" viewBox="0 0 780 644" role="img" aria-labelledby="title desc">
+<title id="title">Từ mã SVG tới điểm thưởng</title>
+<desc id="desc">Kiểm XML, giới hạn và tài nguyên trước khi render. Vi phạm xác định thuộc policy. Lỗi worker cần được thử lại hoặc loại rollout.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#516d85"/></marker>
+<marker id="back" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="1" refY="5" orient="auto"><path d="M10 0L0 5L10 10Z" fill="#516d85"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="780" height="644" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<rect x="14" y="14" width="420" height="616" rx="14" fill="#eff6ff" stroke="none" stroke-width="1.5"/>
+<text x="36" y="49" text-anchor="start" font-size="21" fill="#1b5798" font-weight="700">Xử lý SVG</text>
+<text x="505" y="49" text-anchor="start" font-size="21" fill="#a34913" font-weight="700">Khi có lỗi</text>
+<rect x="35" y="68" width="378" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="224" y="99" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">Trích xuất một SVG</text>
+<text x="224" y="125" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Từ nội dung cuối của model</text>
+<path d="M224 145v16" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="162" width="378" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="224" y="193" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">Kiểm tra đầu vào</text>
+<text x="224" y="219" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">XML, giới hạn và tài nguyên cho phép</text>
+<path d="M224 239v16" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="256" width="378" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="224" y="287" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">Phân tích cây SVG</text>
+<text x="224" y="313" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Áp dụng biến đổi và kiểm tra chi phí</text>
+<path d="M224 333v16" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="350" width="378" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="224" y="381" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Render RGBA</text>
+<text x="224" y="407" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Worker chạy trong môi trường cô lập</text>
+<path d="M224 427v16" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="444" width="378" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="224" y="475" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Xử lý ảnh</text>
+<text x="224" y="501" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Alpha và ảnh ghép nền sáng, tối</text>
+<path d="M224 521v16" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="538" width="378" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="224" y="569" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Verifier</text>
+<text x="224" y="595" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Chấm theo quy tắc của task</text>
+<path d="M414 200H459V247H504" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M414 294H459V247" fill="none" stroke="#516d85" stroke-width="2"/>
+<path d="M414 388H504" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="506" y="209" width="253" height="76" rx="10" fill="#fff8ef" stroke="#a34913" stroke-width="1.5"/>
+<text x="632.5" y="240" text-anchor="middle" font-size="20" fill="#a34913" font-weight="700">Vi phạm của policy</text>
+<text x="632.5" y="266" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Trả mã lỗi theo level</text>
+<rect x="506" y="350" width="253" height="76" rx="10" fill="#fff8ef" stroke="#a34913" stroke-width="1.5"/>
+<text x="632.5" y="381" text-anchor="middle" font-size="20" fill="#a34913" font-weight="700">Lỗi worker</text>
+<text x="632.5" y="407" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Thử lại hoặc loại rollout</text>
+</g>
+</svg>

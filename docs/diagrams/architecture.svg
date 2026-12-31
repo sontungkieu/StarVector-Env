@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="635" viewBox="0 0 780 635" role="img" aria-labelledby="title desc">
+<title id="title">Kiến trúc StarVector-Env</title>
+<desc id="desc">Trainer, agent và policy chạy ở instance huấn luyện. Adapter gọi controller CPU qua HTTP. Worker render, verifier chấm bằng oracle riêng và có thể dùng vision scorer.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#516d85"/></marker>
+<marker id="back" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="1" refY="5" orient="auto"><path d="M10 0L0 5L10 10Z" fill="#516d85"/></marker>
+</defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="780" height="635" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="12" width="756" height="270" rx="14" fill="#eff6ff" stroke="none" stroke-width="1.5"/>
+<text x="32" y="45" text-anchor="start" font-size="21" fill="#1b5798" font-weight="700">Instance huấn luyện</text>
+<rect x="32" y="65" width="192" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="128" y="96" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">Trainer</text>
+<text x="128" y="122" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Task và reward</text>
+<rect x="265" y="65" width="250" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="390" y="96" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">NeMo Gym Agent</text>
+<text x="390" y="122" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Điều phối rollout</text>
+<rect x="556" y="65" width="192" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="652" y="96" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">Policy server</text>
+<text x="652" y="122" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Sinh SVG / gọi tool</text>
+<path d="M226 103H263" fill="none" stroke="#516d85" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<path d="M517 103H554" fill="none" stroke="#516d85" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<rect x="265" y="188" width="250" height="76" rx="10" fill="#fff" stroke="#1b5798" stroke-width="1.5"/>
+<text x="390" y="219" text-anchor="middle" font-size="20" fill="#1b5798" font-weight="700">SVG adapter</text>
+<text x="390" y="245" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Quản lý phiên và xác thực</text>
+<path d="M390 143V186" fill="none" stroke="#516d85" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<text x="406" y="170" text-anchor="start" font-size="16" fill="#1b5798" font-weight="400">Tool và observation</text>
+<rect x="12" y="334" width="756" height="289" rx="14" fill="#ebf8f5" stroke="none" stroke-width="1.5"/>
+<text x="32" y="361" text-anchor="start" font-size="21" fill="#096b65" font-weight="700">Dịch vụ CPU</text>
+<rect x="265" y="375" width="250" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="390" y="406" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Controller</text>
+<text x="390" y="432" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Hàng đợi và điều phối</text>
+<path d="M390 266V373" fill="none" stroke="#516d85" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<text x="406" y="314" text-anchor="start" font-size="17" fill="#152e47" font-weight="700">HTTP có xác thực</text>
+<rect x="32" y="375" width="192" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="128" y="406" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Kho phiên</text>
+<text x="128" y="432" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">State và revision</text>
+<path d="M226 413H263" fill="none" stroke="#516d85" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<rect x="556" y="375" width="192" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="652" y="406" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Render worker</text>
+<text x="652" y="432" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Raster hóa cô lập</text>
+<path d="M517 413H554" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="265" y="526" width="250" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="390" y="557" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Verifier</text>
+<text x="390" y="583" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Tính điểm và lập receipt</text>
+<rect x="32" y="526" width="192" height="76" rx="10" fill="#fff8ef" stroke="#a34913" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="128" y="557" text-anchor="middle" font-size="20" fill="#a34913" font-weight="700">Vision scorer</text>
+<text x="128" y="583" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Endpoint tùy chọn</text>
+<rect x="556" y="526" width="192" height="76" rx="10" fill="#fff" stroke="#096b65" stroke-width="1.5"/>
+<text x="652" y="557" text-anchor="middle" font-size="20" fill="#096b65" font-weight="700">Oracle riêng</text>
+<text x="652" y="583" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">Quy tắc và ảnh mẫu</text>
+<path d="M226 564H263" fill="none" stroke="#516d85" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#back)" marker-end="url(#arrow)"/>
+<path d="M554 564H517" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M390 524V453" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="378" y="493" text-anchor="end" font-size="16" fill="#455e73" font-weight="400">Receipt</text>
+<path d="M652 451V488H465V524" fill="none" stroke="#516d85" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="562" y="479" text-anchor="middle" font-size="16" fill="#455e73" font-weight="400">RGBA và chẩn đoán</text>
+</g>
+</svg>
